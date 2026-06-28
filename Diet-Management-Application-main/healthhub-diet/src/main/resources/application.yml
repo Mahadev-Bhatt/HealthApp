@@ -1,0 +1,43 @@
+spring:                                                 #Root key for spring boot configuration
+  datasource:                                          #Configures the JDBC datasource that Spring Boot will create (DB connection settings).           
+    url: jdbc:mysql://localhost:3306/healthhub_diet_db #tells Spring Boot which database driver to use for connecting to MySQL.
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver        #library that allows my Java application to talk to a MySQL database
+  jpa:
+    hibernate:
+      ddl-auto: validate                               #Protects production databases from accidental schema changes          
+    show-sql: true                                     #show sql query in logs
+    properties:
+      hibernate:
+        format_sql: true                               #Pretty print SQL queries ->clear to see ->easier to debug
+    naming:
+      physical-strategy: org.springframework.boot.orm.jpa.hibernate.SpringPhysicalNamingStrategy   # Convert camelCase to snake_case
+  application:
+    name: diet-service                                 # Service name registered with Eureka
+
+server:
+  port: 8082                                           # App will run on port 8082
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/       # Eureka discovery server
+  instance:
+    prefer-ip-address: true                            # Register with IP instead of hostname->it will use machine's ip instead of hostnam
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info                      # Only expose /actuator/health and /actuator/info -> actuator provides built in production ready monitoring endpoints
+
+jwt:
+  secret: averysecretkeythatisatleast256bitlongandsecure  # Secret for signing JWT tokens
+  expiration: 86400000                                    # Expiry time (24 hrs in ms)
+
+auth:
+  service: 
+    url: http://localhost:8080                            #External service URL used
+    
+    
